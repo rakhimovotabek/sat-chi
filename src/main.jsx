@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
+import { injectSpeedInsights } from "@vercel/speed-insights";
 import App from "./App.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import AuthProvider from "./auth/AuthProvider.jsx";
@@ -37,6 +38,9 @@ try {
 } catch {
   /* Storage may be unavailable. */
 }
+
+// Initialize Vercel Speed Insights
+injectSpeedInsights();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
